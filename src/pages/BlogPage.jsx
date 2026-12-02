@@ -4,6 +4,7 @@ import { Band, SectionHead, Wrap } from '../components/common/ui.jsx'
 import ComingSoon from '../components/sections/blog/ComingSoon.jsx'
 import PostCard from '../components/sections/blog/PostCard.jsx'
 import VisitUs from '../components/sections/shared/VisitUs.jsx'
+import { POSTS } from '../data.js'
 import { bookLink } from '../routes.js'
 
 const PAGE = 'blog'

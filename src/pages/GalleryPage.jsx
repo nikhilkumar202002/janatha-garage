@@ -4,6 +4,7 @@ import PageBanner, { Accent } from '../components/common/PageBanner.jsx'
 import { Band, Wrap } from '../components/common/ui.jsx'
 import Lightbox from '../components/sections/gallery/Lightbox.jsx'
 import VisitUs from '../components/sections/shared/VisitUs.jsx'
+import { GALLERY } from '../data.js'
 import { bookLink } from '../routes.js'
 
 const PAGE = 'gallery'
