@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --color-brand: #e84058;
+  --color-brand-dark: #c92a42;
+  --color-blk: #0d0d0f;
+
+  --breakpoint-sm: 520px;
+  --breakpoint-md: 760px;
+  --breakpoint-lg: 900px;
+  --breakpoint-nav: 980px;
+  --breakpoint-xl: 1280px;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-tape: marquee 30s linear infinite;
+  --animate-tape-rev: marquee 30s linear infinite reverse;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* Colours that blend as you scroll: each section sets body[data-tone]. */
+@theme inline {
+  --color-surface: var(--bg);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-acc: var(--acc);
+  --color-on-acc: var(--onacc);
+}
+
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #0d0d0f; }
+@property --mute { syntax: '<color>'; inherits: true; initial-value: #5c6067; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: #e4e4e8; }
+@property --card { syntax: '<color>'; inherits: true; initial-value: #f3f3f5; }
+@property --acc { syntax: '<color>'; inherits: true; initial-value: #e84058; }
+@property --onacc { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+
+@layer base {
+  html { scroll-padding-top: 84px; }
+  body {
+    @apply m-0 bg-surface font-sans text-base/relaxed text-ink;
+    overflow-x: clip;
+    transition: --bg .9s ease, --ink .9s ease, --mute .9s ease, --line .9s ease, --card .9s ease, --acc .9s ease, --onacc .9s ease;
+  }
+  body[data-tone=light] { --bg: #ffffff; --ink: #0d0d0f; --mute: #5c6067; --line: #e4e4e8; --card: #f3f3f5; --acc: #e84058; --onacc: #ffffff; }
+  body[data-tone=dark]  { --bg: #0d0d0f; --ink: #f5f5f6; --mute: #a3a7ad; --line: #2a2b30; --card: #17181b; --acc: #e84058; --onacc: #ffffff; }
+  body[data-tone=red]   { --bg: #e84058; --ink: #ffffff; --mute: #ffe3e8; --line: #f17b8d; --card: #d93650; --acc: #0d0d0f; --onacc: #ffffff; }
+
+  *, *::before, *::after { min-width: 0; }
+  img { @apply block max-w-full; }
+  a { color: inherit; }
+  p { @apply mb-4 max-w-[66ch]; }
+
+  h1, h2, h3 { @apply m-0 font-extrabold leading-[1.05] tracking-[-.02em] text-balance; font-stretch: 125%; }
+  h2 { font-size: clamp(30px, 4.4vw, 52px); }
+  h3 { @apply text-xl font-bold tracking-[-.01em]; font-stretch: 110%; }
+
+  :focus-visible { @apply outline-3 outline-offset-3 outline-brand; }
+
+  input, select, textarea {
+    @apply min-h-12 w-full rounded-xl border-[1.5px] border-[#e1e1e6] bg-white px-3.5 py-2.5 text-base text-blk transition;
+  }
+  input:focus, select:focus, textarea:focus { @apply border-brand outline-0 ring-4 ring-brand/15; }
+}
+
+@layer components {
+  /* Icons (react-icons) */
+  .ic { @apply size-6 flex-none; stroke-width: 1.8; }
+
+  /* Fields inside the dark glass hero form */
+  .field-glass input, .field-glass select {
+    @apply border border-white/15 bg-white/5 text-white placeholder:text-[#8a8e95] focus:bg-white/10 focus:ring-brand/25;
+    color-scheme: dark;
+  }
+  .field-glass option { @apply bg-[#141518] text-white; }
+  .field-err { @apply border-brand!; }
+
+  /* Hero photo shading */
+  .hero-shade {
+    background:
+      linear-gradient(90deg, rgba(13,13,15,.88) 0%, rgba(13,13,15,.45) 45%, rgba(13,13,15,0) 100%),
+      linear-gradient(0deg, rgba(13,13,15,.7), transparent 30%);
+  }
+
+  /* Logo turns white on the red section */
+  body[data-tone=red] .logo-auto { filter: brightness(0) invert(1); }
+
+  /* Marquee text: every other make is outlined */
+  .marquee-word:nth-child(odd) { color: transparent; -webkit-text-stroke: 1px var(--mute); }
+  .edge-fade { mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+
+  /* How-it-works progress line grows when revealed */
+  .route.in .route-line { @apply w-[calc(100%-56px)] max-md:h-[calc(100%-56px)] max-md:w-0.5; }
+}
+
+/* ---------- Scroll reveal (class "js" on <html> turns it on) ---------- */
+.js [data-a] { transition: opacity .9s ease, transform 1.05s cubic-bezier(.2,.8,.2,1), clip-path 1.2s cubic-bezier(.7,0,.2,1); transition-delay: var(--d, 0s); }
+.js [data-a=up] { opacity: 0; transform: translateY(40px); }
+.js [data-a=left] { opacity: 0; transform: translateX(-50px); }
+.js [data-a=right] { opacity: 0; transform: translateX(50px); }
+.js [data-a=zoom] { opacity: 0; transform: scale(.92); }
+.js [data-a].in { opacity: 1; transform: none; }
+.js .mask { display: block; overflow: hidden; padding-bottom: .08em; }
+.js .mask > span { display: block; transform: translateY(105%); transition: transform 1s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+.js .mask.in > span { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
