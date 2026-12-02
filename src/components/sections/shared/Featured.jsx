@@ -1,6 +1,6 @@
-import { FEATURED } from '../../../data.js'
 import { Icon } from '../../common/Icon.jsx'
 import { Band, SectionHead, Wrap } from '../../common/ui.jsx'
+import { FEATURED } from '../../../data.js'
 
 /* ---------- Featured services ---------- */
 export default function Featured() {

@@ -1,5 +1,5 @@
-import { REPAIRS } from '../../../data.js'
 import { Band, SectionHead, Wrap } from '../../common/ui.jsx'
+import { REPAIRS } from '../../../data.js'
 
 /* ---------- Repair list ---------- */
 export default function Repairs() {

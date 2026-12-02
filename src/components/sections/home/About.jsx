@@ -1,5 +1,7 @@
-import { Band, Kicker, Wrap, twoCol } from '../../common/ui.jsx'
+import { Icon } from '../../common/Icon.jsx'
 import Photo from '../../common/Photo.jsx'
+import { Band, btn, Kicker, twoCol, Wrap } from '../../common/ui.jsx'
+import { PATHS } from '../../../data.js'
 
 export default function About() {
   return (
@@ -15,6 +17,7 @@ export default function About() {
           <h2>Welcome to Janatha Garage, the best garage in Ajman</h2>
           <p className="mt-5">We are a dependable automotive company staffed by experienced specialists, working mainly on American and European models. For about a decade we have led the local industry by earning trust through quality: from mechanical and electrical work to parts and vehicle detailing.</p>
           <p className="text-mute">We serve all makes of vehicle, using quality parts and oil at affordable prices.</p>
+          <a className={`${btn.accent} mb-2`} href={PATHS.about}>More about us <Icon name="arrow" /></a>
           <div className="mt-7 grid gap-4 lg:grid-cols-3">
             {[
               ['Our mission', 'Quality, reliability and sustainability in every job, lasting customer relationships, and a smaller environmental footprint.'],

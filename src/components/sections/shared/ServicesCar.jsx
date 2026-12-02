@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { SERVICES } from '../../../data.js'
 import { Icon } from '../../common/Icon.jsx'
+import { servicePath, SERVICES } from '../../../data.js'
 import { scrollToY } from '../../../scroll.js'
 
 const N = SERVICES.length
+
 const shortScreen = '[@media(max-height:540px)]'
 
 // Pinned section: scrolling steps through the seven services on the car.
@@ -89,6 +90,10 @@ export default function ServicesCar() {
                 <p className="col-span-2 m-0 leading-normal text-mute">
                   {s.lines.map((l, j) => <span key={j} className="block">{l}</span>)}
                 </p>
+                <a href={servicePath(s)} tabIndex={i === active ? 0 : -1}
+                  className="col-span-2 mt-1 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand no-underline hover:gap-2.5 transition-all">
+                  Learn more <Icon name="arrow" className="size-4!" />
+                </a>
               </div>
             ))}
           </div>

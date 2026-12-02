@@ -1,5 +1,5 @@
+import { Band, Kicker, twoCol, Wrap } from '../../common/ui.jsx'
 import { STATS } from '../../../data.js'
-import { Band, Kicker, Wrap, twoCol } from '../../common/ui.jsx'
 import useCountUp from '../../../hooks/useCountUp.js'
 
 /* ---------- In numbers ---------- */

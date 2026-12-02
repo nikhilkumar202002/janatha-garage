@@ -16,7 +16,10 @@ export default function useSiteEffects() {
       scrollToSection(href)
     }
     document.addEventListener('click', onClick)
-    return () => { stop(); document.removeEventListener('click', onClick) }
+    // Arriving with a hash (e.g. /#book from the About page): scroll once the page has rendered.
+    const hash = window.location.hash
+    const t = hash.length > 1 ? setTimeout(() => scrollToSection(hash), 120) : null
+    return () => { stop(); clearTimeout(t); document.removeEventListener('click', onClick) }
   }, [])
 
   // Reveal on scroll: elements with data-a (and .route) get class "in"

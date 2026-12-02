@@ -2,7 +2,8 @@
 import {
   LuWrench, LuScanLine, LuDroplet, LuDisc3, LuSettings, LuBatteryCharging,
   LuSnowflake, LuSparkles, LuCircleCheck, LuPhone, LuMapPin, LuMail, LuClock,
-  LuUser, LuTag, LuShieldCheck, LuCalendar, LuKeyRound, LuArrowRight, LuMenu,
+  LuUser, LuTag, LuShieldCheck, LuCalendar, LuKeyRound, LuTarget, LuEye, LuLeaf,
+  LuArrowRight, LuMenu,
 } from 'react-icons/lu'
 import { TbEngine, TbCarCrane } from 'react-icons/tb'
 
@@ -27,6 +28,9 @@ const ICONS = {
   shield: LuShieldCheck,
   cal: LuCalendar,
   key: LuKeyRound,
+  target: LuTarget,
+  eye: LuEye,
+  leaf: LuLeaf,
   arrow: LuArrowRight,
   menu: LuMenu,
 }

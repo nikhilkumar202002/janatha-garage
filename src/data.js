@@ -8,8 +8,23 @@ export const CONTACT = {
   breakdown: '+971 6 805 8389',
   email: 'Janathagarageuae@gmail.com',
   hours: 'Sat – Thu, 9:00 AM – 10:00 PM',
-  blog: 'https://janathagaragesuae.com/blog/',
+  social: [
+    ['Facebook', 'f', 'https://www.facebook.com/profile.php?id=61552253352189'],
+    ['Instagram', 'ig', 'https://www.instagram.com/janathagarageuae/'],
+    ['LinkedIn', 'in', 'https://www.linkedin.com/company/janatha-garage-uae/about/'],
+  ],
 }
+
+// Site pages. Paths match the current live site so existing links keep working.
+export const PATHS = {
+  home: '/',
+  about: '/about-us/',
+  services: '/services/',
+  gallery: '/gallery/',
+  blog: '/blog/',
+  contacts: '/contacts/',
+}
+export const servicePath = (s) => `/car-services/${s.slug}/`
 
 export const tel = (n) => 'tel:' + n.replace(/\s/g, '')
 
@@ -17,19 +32,40 @@ export const tel = (n) => 'tel:' + n.replace(/\s/g, '')
 // x/y: hotspot position on the car image (% of the box).
 // tx/ty: where its dashed guide line ends.
 export const SERVICES = [
-  { k: 'electrical', t: 'Electrical and Mechanical Jobs', icon: 'engine', x: 23, y: 25, tx: 23, ty: 50,
+  { k: 'electrical', slug: 'electrical-and-mechanical-jobs',
+    intro: "A full-service offering that keeps your vehicle running at its best, backed by our commitment to quality, reliability and sustainability.",
+    includes: [["Electrical services", "Diagnosis and repair of wiring faults and malfunctioning electrical components."], ["Mechanical repairs", "Engine, suspension and brake problems fixed with current tools and methods."], ["Preventive maintenance", "Regular check-ups that prevent costly breakdowns and extend your car's life."]],
+    t: 'Electrical and Mechanical Jobs', icon: 'engine', x: 23, y: 25, tx: 23, ty: 50,
     lines: ['Diagnose wiring and electrical faults.', 'Repair engines, brakes and suspension.', 'Catch wear with preventive checks.'] },
-  { k: 'ac', t: 'AC Repair and Maintenance', icon: 'snow', x: 42, y: 14, tx: 37, ty: 40,
+  { k: 'ac', slug: 'ac-repair-and-maintenance',
+    intro: "Keep your car's air conditioning working at its best, especially through the hot UAE summer.",
+    includes: [["A/C repair", "Air conditioning faults diagnosed and repaired."], ["Cooling system", "Engine cooling system maintenance, flush and repair."], ["Preventive checks", "Regular servicing so the A/C is ready before summer."]],
+    t: 'AC Repair and Maintenance', icon: 'snow', x: 42, y: 14, tx: 37, ty: 40,
     lines: ['Find and fix A/C faults.', 'Service the cooling system.', 'Check A/C performance before summer.'] },
-  { k: 'accessories', t: 'Auto Accessories Fixing', icon: 'wrench', x: 66, y: 10, tx: 64, ty: 25,
+  { k: 'accessories', slug: 'auto-accessories-fixing',
+    intro: "Repair, maintenance and fitting of auto accessories that improve both your vehicle's function and its appearance.",
+    includes: [["Fitting", "Accessories installed properly and safely."], ["Repair", "Faulty accessories diagnosed and fixed."], ["Upgrades", "Enhancements to function and look."]],
+    t: 'Auto Accessories Fixing', icon: 'wrench', x: 66, y: 10, tx: 64, ty: 25,
     lines: ['Fit new accessories securely.', 'Repair existing fittings and upgrades.', 'Upgrade mirrors and roof fittings.'] },
-  { k: 'detailing', t: 'Vehicle Detailing', icon: 'sparkle', x: 65, y: 66, tx: 55, ty: 58,
+  { k: 'detailing', slug: 'vehicle-detailing',
+    intro: "Your car's appearance matters as much as its performance. Our detailing keeps it looking and feeling its best, with less impact on the environment.",
+    includes: [["Exterior detailing", "Washing, waxing and polishing to lift grime and flaws, plus paint protection against the weather."], ["Interior detailing", "Deep cleaning, vacuuming and conditioning for a comfortable, hygienic cabin."], ["Detailing packages", "From quick touch-ups to full restorations."]],
+    t: 'Vehicle Detailing', icon: 'sparkle', x: 65, y: 66, tx: 55, ty: 58,
     lines: ['Deep-clean seats and interiors.', 'Polish and protect the paintwork.', 'Wash and wax the exterior.'] },
-  { k: 'battery', t: 'Battery Trading and Service', icon: 'batt', x: 89, y: 25, tx: 87, ty: 50,
+  { k: 'battery', slug: 'battery-trading-and-service',
+    intro: "Your one-stop shop for vehicle batteries, keeping your power source reliable so you can drive with confidence.",
+    includes: [["Battery sales", "High-quality batteries matched to your vehicle, with help choosing the right one."], ["Installation", "Professional fitting by skilled technicians."], ["Testing and maintenance", "Diagnosis and upkeep that extend battery life and prevent breakdowns."]],
+    t: 'Battery Trading and Service', icon: 'batt', x: 89, y: 25, tx: 87, ty: 50,
     lines: ['Find and fit the right battery.', 'Test battery and charging health.', 'Maintain the battery to extend its life.'] },
-  { k: 'oil', t: 'Oil Service and Repairs', icon: 'oil', x: 33, y: 81, tx: 30, ty: 64,
+  { k: 'oil', slug: 'oil-service-and-repairs',
+    intro: "Proper oil maintenance is key to your vehicle's longevity and performance. We use quality oil at affordable prices.",
+    includes: [["Oil change", "Engine oil and filter replacement."], ["Oil, lube and filters", "Routine maintenance for long-term vehicle health."], ["Manufacturer service", "Service schedules as your manufacturer recommends."]],
+    t: 'Oil Service and Repairs', icon: 'oil', x: 33, y: 81, tx: 30, ty: 64,
     lines: ['Replace engine oil and filters.', 'Service your car on schedule.', 'Use quality oil suited to your engine.'] },
-  { k: 'emergency', t: 'Onsite Emergency Services', icon: 'tow', x: 8, y: 64, tx: 9, ty: 56,
+  { k: 'emergency', slug: 'onsite-emergency-services',
+    intro: "Car trouble can happen anytime, anywhere. We respond fast so you're back on the road with minimal disruption.",
+    includes: [["Roadside assistance", "Flat tyre, dead battery or empty tank: our team responds immediately."], ["Mobile repairs", "Technicians come to you with tools and parts to fix faults on site."], ["Towing", "Careful, professional transport to our garage for full repairs."]],
+    t: 'Onsite Emergency Services', icon: 'tow', x: 8, y: 64, tx: 9, ty: 56,
     lines: ['Get roadside help or mobile repairs.', 'Arrange towing for workshop repairs.', 'Help with flat tyres and dead batteries.'] },
 ]
 
@@ -108,3 +144,7 @@ export const FAQS = [
   ['What payment methods do you accept?', 'We accept cash and cards.'],
   ['How do I get a price estimate?', 'Use the estimate form at the top of this page, or call +971 54 408 7874.'],
 ]
+
+// Blog posts. Add one object per article; the Blog page lists them, newest first.
+// { slug: 'summer-ac-check', title: '...', date: '2026-12-01', excerpt: '...', image: '/img/....jpg', url: 'https://...' }
+export const POSTS = []

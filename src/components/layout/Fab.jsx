@@ -1,6 +1,5 @@
-import { CONTACT, tel } from '../../data.js'
 import { Icon } from '../common/Icon.jsx'
-
+import { CONTACT, tel } from '../../data.js'
 
 // Floating 24h breakdown call button (shown/hidden by useSiteEffects via data-show).
 export default function Fab() {

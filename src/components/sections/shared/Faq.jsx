@@ -1,10 +1,10 @@
+import { Band, Kicker, twoCol, Wrap } from '../../common/ui.jsx'
 import { FAQS } from '../../../data.js'
-import { Band, Kicker, Wrap, twoCol } from '../../common/ui.jsx'
 
 /* ---------- FAQ ---------- */
-export default function Faq() {
+export default function Faq({ className = 'pt-0!' }) {
   return (
-    <Band id="faq" data-tone="light" className="pt-0!">
+    <Band id="faq" data-tone="light" className={className}>
       <Wrap className={`${twoCol} lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]`}>
         <div data-a="left">
           <Kicker>FAQ</Kicker>

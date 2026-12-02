@@ -1,6 +1,6 @@
 import { useRef } from 'react'
-import { GALLERY } from '../../../data.js'
 import { Band, SectionHead, Wrap } from '../../common/ui.jsx'
+import { GALLERY, PATHS } from '../../../data.js'
 
 /* ---------- Gallery ---------- */
 export default function Gallery() {
@@ -12,7 +12,8 @@ export default function Gallery() {
     <Band id="gallery" data-tone="light">
       <Wrap>
         <SectionHead kick="Our service gallery" title="Inside the workshop">
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
+            <a href={PATHS.gallery} className="mr-2 text-sm font-semibold text-brand no-underline">Full gallery →</a>
             <button className={navBtn} aria-label="Previous" onClick={() => move(-1)}>←</button>
             <button className={navBtn} aria-label="Next" onClick={() => move(1)}>→</button>
           </div>

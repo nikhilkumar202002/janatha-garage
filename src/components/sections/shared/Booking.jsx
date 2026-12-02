@@ -1,12 +1,16 @@
 import { useState } from 'react'
-import { CONTACT, SERVICES, serviceName, tel } from '../../../data.js'
 import { Icon } from '../../common/Icon.jsx'
-import { Band, Kicker, Wrap, btn } from '../../common/ui.jsx'
-import { RequestReady, mailtoLink, today, validate } from '../../common/RequestReady.jsx'
+import { mailtoLink, RequestReady, today, validate } from '../../common/RequestReady.jsx'
+import { Band, btn, Kicker, Wrap } from '../../common/ui.jsx'
+import { CONTACT, serviceName, SERVICES, tel } from '../../../data.js'
+import { serviceFromUrl } from '../../../routes.js'
 
 const label = 'grid gap-1.5 text-[13px] font-semibold text-[#3b3e44]'
+
 const fieldset = 'm-0 mb-5 grid gap-3 border-0 p-0 sm:grid-cols-2'
+
 const legend = 'mb-3 text-[17px] font-bold [font-stretch:110%]'
+
 const empty = { name: '', phone: '', email: '', make: '', model: '', svc: '', date: '', time: '', notes: '' }
 
 function InfoItem({ href, icon, title, sub }) {
@@ -19,8 +23,8 @@ function InfoItem({ href, icon, title, sub }) {
   )
 }
 
-export default function Booking() {
-  const [f, setF] = useState(empty)
+export default function Booking({ service = '', title = 'Book your visit to Janatha Garage' }) {
+  const [f, setF] = useState(() => ({ ...empty, svc: service || serviceFromUrl() }))
   const [errors, setErrors] = useState({})
   const [msg, setMsg] = useState(null)
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); setErrors({ ...errors, [k]: false }) }
@@ -43,7 +47,7 @@ export default function Booking() {
       <Wrap className="grid gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <div data-a="left" id="contact">
           <Kicker>Schedule auto service</Kicker>
-          <h2>Book your visit to Janatha Garage</h2>
+          <h2>{title}</h2>
           <p className="mt-[18px] text-mute">Tell us about you and your car. We'll confirm your slot by phone.</p>
           <div className="mt-7 grid gap-3.5">
             <InfoItem href={CONTACT.mapUrl} icon="pin" title={CONTACT.address} sub={`Plus code ${CONTACT.plusCode} · open in Google Maps`} />

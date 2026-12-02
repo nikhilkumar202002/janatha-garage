@@ -1,4 +1,3 @@
-import { MAKES } from '../../../data.js'
 import { Band, SectionHead, Wrap } from '../../common/ui.jsx'
 
 /* ---------- Makes marquee ---------- */

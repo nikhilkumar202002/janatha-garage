@@ -1,7 +1,7 @@
-import { ADVANTAGES, FEATURES } from '../../../data.js'
 import { Icon } from '../../common/Icon.jsx'
-import { Band, SectionHead, Wrap, twoCol } from '../../common/ui.jsx'
 import Photo from '../../common/Photo.jsx'
+import { Band, SectionHead, twoCol, Wrap } from '../../common/ui.jsx'
+import { ADVANTAGES, FEATURES } from '../../../data.js'
 
 /* ---------- Advantages ---------- */
 export default function Advantages() {

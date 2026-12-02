@@ -13,6 +13,33 @@ npm run preview   # preview the production build
 
 Upload the contents of `dist/` to any static host (cPanel, Netlify, Vercel, S3â€¦).
 
+## Pages
+
+The URLs match the current live site, so existing Google results and bookmarks keep working.
+
+| URL | HTML file | Page component |
+|---|---|---|
+| `/` | `index.html` | `src/pages/HomePage.jsx` |
+| `/about-us/` | `about-us/index.html` | `src/pages/AboutPage.jsx` |
+| `/services/` | `services/index.html` | `src/pages/ServicesPage.jsx` |
+| `/car-services/<service>/` (7 pages) | `car-services/*/index.html` | `src/pages/ServicePage.jsx` |
+| `/gallery/` | `gallery/index.html` | `src/pages/GalleryPage.jsx` |
+| `/blog/` | `blog/index.html` | `src/pages/BlogPage.jsx` |
+| `/contacts/` | `contacts/index.html` | `src/pages/ContactsPage.jsx` |
+| unknown URLs | `404.html` | `src/pages/NotFoundPage.jsx` |
+
+Every HTML file loads `src/main.jsx`; its `<div id="root" data-page="...">` picks the page (service pages also set `data-service`). Each HTML file has its own `<title>` and description for SEO.
+
+`vite.config.js` finds every `index.html` automatically, so adding a page is: make a folder with an `index.html` (copy one), set `data-page`, and add the component to `PAGES` in `src/main.jsx`.
+
+To add a **service**: add an entry to `SERVICES` in `src/data.js`, then copy one of the `car-services/*/index.html` folders and change its `data-service` and title.
+
+**Blog:** add articles to `POSTS` in `src/data.js`. Until then the Blog page shows a "coming soon" panel with the FAQs.
+
+**404:** `public/.htaccess` tells Apache/cPanel hosts to use `404.html`. Netlify and Vercel pick up `404.html` automatically.
+
+**Booking links:** Home, Contacts and service pages have their own booking form (`#book`). Other pages link to `/contacts/#book`; adding `?service=battery` preselects a service.
+
 ## Where things are
 
 | What | File |
@@ -26,6 +53,10 @@ Upload the contents of `dist/` to any static host (cPanel, Netlify, Vercel, S3â€
 | Booking form + contact cards | `src/components/Booking.jsx` |
 | Footer + floating 24h button | `src/components/Footer.jsx` |
 | Shared buttons, section wrappers, headings | `src/components/ui.jsx` |
+| Page frame shared by all pages | `src/components/Layout.jsx` |
+| Inner page banner | `src/components/PageBanner.jsx` |
+| Service card grid / Visit us panel | `src/components/ServiceCards.jsx`, `src/components/VisitUs.jsx` |
+| Page paths, social links, blog posts | `src/data.js` (`PATHS`, `CONTACT.social`, `POSTS`) |
 | Icons (SVG sprite) | `src/components/Icons.jsx` |
 | Smooth scroll (Lenis) and helpers | `src/scroll.js`, `src/hooks/` |
 | Images | `public/img/` |

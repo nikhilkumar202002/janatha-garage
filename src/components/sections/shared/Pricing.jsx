@@ -1,8 +1,8 @@
+import { Band, btn, Kicker, twoCol, Wrap } from '../../common/ui.jsx'
 import { PRICES } from '../../../data.js'
-import { Band, Kicker, Wrap, btn, twoCol } from '../../common/ui.jsx'
 
 /* ---------- Pricing ---------- */
-export default function Pricing() {
+export default function Pricing({ bookHref = '#book' }) {
   return (
     <Band id="pricing" data-tone="light">
       <Wrap className={`${twoCol} items-start lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]`}>
@@ -10,7 +10,7 @@ export default function Pricing() {
           <Kicker>Pricing</Kicker>
           <h2>Clear engine pricing, no surprises</h2>
           <p className="mt-[18px] text-mute">Upfront, transparent prices in UAE dirhams. Call or book online for a quote on any other job.</p>
-          <a className={btn.accent} href="#book">Get a quote</a>
+          <a className={btn.accent} href={bookHref}>Get a quote</a>
         </div>
         <div data-a="up" style={{ '--d': '.15s' }} className="overflow-x-auto">
           <table className="w-full border-collapse text-base max-sm:text-[13px]">

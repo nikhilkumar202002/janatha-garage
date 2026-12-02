@@ -1,5 +1,6 @@
 // Small shared building blocks.
 
+
 const BTN = 'inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full px-[26px] text-base font-semibold no-underline transition duration-300 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 cursor-pointer border-0'
 
 export const btn = {
