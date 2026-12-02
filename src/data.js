@@ -136,7 +136,9 @@ export const MAKES = [
   ['14.png', 'Hyundai'], ['15.png', 'Mercedes-Benz'], ['16.png', 'Volkswagen'], ['17.png', 'Mazda'],
   ['18.png', 'Lotus'], ['19.png', 'Volvo'], ['20.png', 'Mitsubishi'], ['21.png', 'Ford'],
   ['22.png', 'MINI'], ['23.png', 'Nissan'], ['24.png', 'BMW'], ['25.png', 'Toyota'],
-  ['26.png', 'Skoda'], ['27.png', 'Kia'], ['46.png', 'Suzuki'],
+  ['26.png', 'Skoda'], ['27.png', 'Kia'], ['28.png', 'Maserati'], ['29.png', 'Saab'],
+  ['30.png', 'Renault'], ['31.png', 'Subaru'], ['32.png', 'Peugeot'], ['33.png', 'Porsche'],
+  ['46.png', 'Suzuki'],
 ]
 
 export const GALLERY = [
