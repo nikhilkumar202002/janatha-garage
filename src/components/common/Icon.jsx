@@ -3,7 +3,7 @@ import {
   LuWrench, LuScanLine, LuDroplet, LuDisc3, LuSettings, LuBatteryCharging,
   LuSnowflake, LuSparkles, LuCircleCheck, LuPhone, LuMapPin, LuMail, LuClock,
   LuUser, LuTag, LuShieldCheck, LuCalendar, LuKeyRound, LuTarget, LuEye, LuLeaf,
-  LuArrowRight, LuMenu,
+  LuArrowRight, LuMenu, LuPlus, LuMinus,
 } from 'react-icons/lu'
 import { TbEngine, TbCarCrane } from 'react-icons/tb'
 
@@ -33,6 +33,8 @@ const ICONS = {
   leaf: LuLeaf,
   arrow: LuArrowRight,
   menu: LuMenu,
+  plus: LuPlus,
+  minus: LuMinus,
 }
 
 export function Icon({ name, className = '', ...rest }) {

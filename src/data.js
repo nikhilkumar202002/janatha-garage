@@ -128,7 +128,16 @@ export const PRICES = [
 
 export const REPAIRS = ['FREE loaner cars', 'FREE shuttle service', 'General auto repair and maintenance', 'Transmission repair and replacement', 'Fuel system repair', 'Exhaust system repair', 'Engine cooling system maintenance', 'Electrical diagnostics', 'Starting and charging repair', 'Wheel alignment', 'CV axles', 'Computer diagnostic testing', 'Manufacturer recommended service', 'Brake repair and replacement', 'Air conditioning A/C repair', 'Tire repair and replacement', 'Vehicle preventative maintenance', 'Emissions inspection', 'Emission repair facility', 'Tune up', 'Oil change', 'Brake job and brake service', 'Engine cooling system flush and repair', 'Steering and suspension work']
 
-export const MAKES = ['Ford', 'Chevrolet', 'GMC', 'Jeep', 'Dodge', 'Cadillac', 'Mercedes-Benz', 'BMW', 'Audi', 'Volkswagen', 'Porsche', 'Land Rover']
+// Car make logos shown in the "All makes welcome" grid: [file in public/car-logo, brand name].
+export const MAKES = [
+  ['1.png', 'Alfa Romeo'], ['2.png', 'Aston Martin'], ['3.png', 'Bugatti'], ['4.png', 'Buick'],
+  ['5.png', 'Land Rover'], ['6.png', 'Chevrolet'], ['7.png', 'Chrysler'], ['8.png', 'Daewoo'],
+  ['9.png', 'Fiat'], ['10.png', 'MG'], ['11.png', 'Lancia'], ['12.png', 'Lamborghini'], ['13.png', 'Dodge'],
+  ['14.png', 'Hyundai'], ['15.png', 'Mercedes-Benz'], ['16.png', 'Volkswagen'], ['17.png', 'Mazda'],
+  ['18.png', 'Lotus'], ['19.png', 'Volvo'], ['20.png', 'Mitsubishi'], ['21.png', 'Ford'],
+  ['22.png', 'MINI'], ['23.png', 'Nissan'], ['24.png', 'BMW'], ['25.png', 'Toyota'],
+  ['26.png', 'Skoda'], ['27.png', 'Kia'], ['46.png', 'Suzuki'],
+]
 
 export const GALLERY = [
   ['mechanic-customer', 'Talking you through the job'],

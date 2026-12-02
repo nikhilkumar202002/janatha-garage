@@ -1,4 +1,5 @@
 import { Band, Kicker, twoCol, Wrap } from '../../common/ui.jsx'
+import { Icon } from '../../common/Icon.jsx'
 import { FAQS } from '../../../data.js'
 
 /* ---------- FAQ ---------- */
@@ -16,7 +17,10 @@ export default function Faq({ className = 'pt-0!' }) {
             <details key={q} open={i === 0} className="group border-b border-line">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-[22px] text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {q}
-                <span aria-hidden="true" className="grid size-9 flex-none place-items-center rounded-full bg-card text-[22px] leading-none transition duration-300 group-open:rotate-45 group-open:bg-brand group-open:text-white">+</span>
+                <span aria-hidden="true" className="grid size-9 flex-none place-items-center rounded-full bg-card transition-colors duration-300 group-open:bg-brand group-open:text-white">
+                  <Icon name="plus" className="size-[18px]! group-open:hidden" />
+                  <Icon name="minus" className="hidden size-[18px]! group-open:block" />
+                </span>
               </summary>
               <p className="m-0 pb-5 text-mute">{a}</p>
             </details>
