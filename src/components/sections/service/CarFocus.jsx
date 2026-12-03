@@ -1,13 +1,13 @@
 import { Icon } from '../../common/Icon.jsx'
-import { SERVICES } from '../../../data.js'
+import { SERVICES, withBase } from '../../../data.js'
 
 // The red car with this service's point lit up and the others dimmed.
 export default function CarFocus({ service }) {
   return (
     <div className="relative mx-auto aspect-[2.65] w-full max-w-[640px]" data-a="right" style={{ '--d': '.2s' }} aria-hidden="true">
       <picture>
-        <source srcSet="/img/red-sedan.webp" type="image/webp" />
-        <img src="/img/red-sedan.png" alt="" width="1600" height="533" className="absolute top-[4%] left-0 h-auto w-full drop-shadow-[0_30px_30px_rgba(0,0,0,.5)]" />
+        <source srcSet={withBase('/img/red-sedan.webp')} type="image/webp" />
+        <img src={withBase('/img/red-sedan.png')} alt="" width="1600" height="533" className="absolute top-[4%] left-0 h-auto w-full drop-shadow-[0_30px_30px_rgba(0,0,0,.5)]" />
       </picture>
       <svg className="pointer-events-none absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none">
         <line x1={service.x} y1={service.y} x2={service.tx} y2={service.ty} stroke="#fff" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />

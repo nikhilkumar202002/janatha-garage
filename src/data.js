@@ -15,16 +15,20 @@ export const CONTACT = {
   ],
 }
 
+// The folder the site is deployed in ("/" live, "/janathagarrage/" on staging). Set by BASE_PATH at build time.
+// Wrap every internal link and public file path in withBase() so it works from any folder.
+export const withBase = (p) => import.meta.env.BASE_URL + p.replace(/^\//, '')
+
 // Site pages. Paths match the current live site so existing links keep working.
 export const PATHS = {
-  home: '/',
-  about: '/about-us/',
-  services: '/services/',
-  gallery: '/gallery/',
-  blog: '/blog/',
-  contacts: '/contacts/',
+  home: withBase('/'),
+  about: withBase('/about-us/'),
+  services: withBase('/services/'),
+  gallery: withBase('/gallery/'),
+  blog: withBase('/blog/'),
+  contacts: withBase('/contacts/'),
 }
-export const servicePath = (s) => `/car-services/${s.slug}/`
+export const servicePath = (s) => withBase(`/car-services/${s.slug}/`)
 
 export const tel = (n) => 'tel:' + n.replace(/\s/g, '')
 
@@ -142,11 +146,16 @@ export const MAKES = [
 ]
 
 export const GALLERY = [
+  ['best-american-cars-repairs-1', 'Our workshop in Al Jerf Industrial 3'],
+  ['janatha-garage-best-workshopinajman-1', 'Underbody work on the lift'],
   ['mechanic-customer', 'Talking you through the job'],
   ['tyre-inspection', 'Tyre and suspension checks'],
+  ['carrepair-dubai-ajman', 'Modern lifts and service bays'],
   ['detailing-wrap', 'Detailing and protection'],
   ['showroom-check', 'Final quality check'],
   ['hero-customer', 'Repairs while you carry on with your day'],
+  ['ajman-best-car-workshop', 'Opening day at the new workshop'],
+  ['carworkshop-ajman-dubai', 'Janatha Garage, Ajman'],
 ]
 
 export const FAQS = [
@@ -157,5 +166,5 @@ export const FAQS = [
 ]
 
 // Blog posts. Add one object per article; the Blog page lists them, newest first.
-// { slug: 'summer-ac-check', title: '...', date: '2026-12-01', excerpt: '...', image: '/img/....jpg', url: 'https://...' }
+// { slug: 'summer-ac-check', title: '...', date: '2026-12-01', excerpt: '...', image: withBase('/img/....jpg'), url: 'https://...' }
 export const POSTS = []

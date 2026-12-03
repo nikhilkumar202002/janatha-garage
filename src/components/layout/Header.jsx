@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Icon } from '../common/Icon.jsx'
 import { btn } from '../common/ui.jsx'
-import { PATHS, servicePath, SERVICES } from '../../data.js'
+import { PATHS, servicePath, SERVICES, withBase } from '../../data.js'
 import { bookLink } from '../../routes.js'
 
 const linkCls = 'rounded-full px-3 py-2.5 text-[15px] font-medium no-underline hover:bg-surface'
@@ -20,7 +20,7 @@ export default function Header({ page, section = page }) {
     <header id="hdr" className="group/hdr sticky top-0 z-50 border-b border-transparent bg-surface/90 backdrop-blur-md transition-colors [&.is-scrolled]:border-line">
       <nav className="mx-auto flex max-w-[calc(1240px+10vw)] items-center gap-5 px-[max(5vw,16px)] py-3 lg:max-w-none lg:px-[95px]" aria-label="Main">
         <a href={PATHS.home}>
-          <img className="logo-auto h-12 w-auto transition-[height] duration-300 group-[.is-scrolled]/hdr:h-10" src="/img/logo.png" alt="Janatha Garage" width="142" height="48" />
+          <img className="logo-auto h-12 w-auto transition-[height] duration-300 group-[.is-scrolled]/hdr:h-10" src={withBase('/img/logo.png')} alt="Janatha Garage" width="142" height="48" />
         </a>
 
         <div

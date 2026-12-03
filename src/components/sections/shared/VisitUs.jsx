@@ -1,14 +1,14 @@
 import { Icon } from '../../common/Icon.jsx'
 import { Band, btn, Wrap } from '../../common/ui.jsx'
-import { CONTACT, tel } from '../../../data.js'
+import { CONTACT, tel, withBase } from '../../../data.js'
 
 // Black call-to-action panel with full contact details and a photo.
 export default function VisitUs({
   bookHref,
   title = 'Bring your car to Al Jerf Industrial 3',
   text = "Book online and we'll confirm your slot by phone, or call us any time on the 24-hour breakdown line.",
-  image = '/img/detailing-wrap.jpg',
-  alt = 'Technician fitting protective film in the Janatha Garage workshop',
+  image = withBase('/img/best-american-cars-repairs-1.jpg'),
+  alt = 'Janatha Garage workshop front in Al Jerf Industrial 3, Ajman',
 }) {
   return (
     <Band data-tone="light">

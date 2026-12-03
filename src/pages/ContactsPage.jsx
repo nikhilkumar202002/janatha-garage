@@ -6,7 +6,7 @@ import { Band, btn, SectionHead, Wrap } from '../components/common/ui.jsx'
 import Booking from '../components/sections/shared/Booking.jsx'
 import FactStrip from '../components/sections/shared/FactStrip.jsx'
 import Faq from '../components/sections/shared/Faq.jsx'
-import { CONTACT, tel } from '../data.js'
+import { CONTACT, tel, withBase } from '../data.js'
 
 const PAGE = 'contacts'
 
@@ -28,7 +28,7 @@ export default function ContactsPage() {
         crumbs={[['Contacts']]}
         title={<>Get in <Accent>touch</Accent></>}
         intro="Call, email or visit our workshop in Al Jerf Industrial 3, Ajman. For a breakdown, our 24-hour line is always open."
-        image="/img/mechanic-customer.jpg" imagePos="60% 30%">
+        image={withBase('/img/mechanic-customer.jpg')} imagePos="60% 30%">
         <FactStrip />
       </PageBanner>
 

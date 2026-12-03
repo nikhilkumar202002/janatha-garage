@@ -1,7 +1,7 @@
 import { Icon } from '../../common/Icon.jsx'
 import Photo from '../../common/Photo.jsx'
 import { Band, SectionHead, twoCol, Wrap } from '../../common/ui.jsx'
-import { ADVANTAGES, FEATURES } from '../../../data.js'
+import { ADVANTAGES, FEATURES, withBase } from '../../../data.js'
 
 /* ---------- Advantages ---------- */
 export default function Advantages() {
@@ -26,7 +26,7 @@ export default function Advantages() {
                 </li>
               ))}
             </ul>
-            <Photo src="/img/tyre-inspection.jpg" alt="Technician inspecting a tyre with a customer" />
+            <Photo src={withBase('/img/tyre-inspection.jpg')} alt="Technician inspecting a tyre with a customer" />
           </div>
         </div>
       </Wrap>

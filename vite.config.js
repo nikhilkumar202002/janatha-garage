@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
@@ -23,7 +23,22 @@ function findPages(dir, out = {}) {
   return out
 }
 
+// Folder the site is served from. "/" for the live domain root; staging uses a subfolder:
+//   npm run build:staging  ->  BASE_PATH=/janathagarrage/
+const base = (process.env.BASE_PATH || '/').replace(/\/?$/, '/').replace(/^\/?/, '/')
+
+// Writes dist/.htaccess from htaccess.template with the right folder for 404.html.
+const htaccess = () => ({
+  name: 'htaccess',
+  apply: 'build',
+  closeBundle() {
+    const tpl = readFileSync(join(root, 'htaccess.template'), 'utf8')
+    writeFileSync(join(root, 'dist', '.htaccess'), tpl.replaceAll('__BASE__', base))
+  },
+})
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  base,
+  plugins: [react(), tailwindcss(), htaccess()],
   build: { rollupOptions: { input: findPages(root) } },
 })

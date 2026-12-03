@@ -10,6 +10,7 @@ import HowItWorks from '../components/sections/shared/HowItWorks.jsx'
 import Makes from '../components/sections/shared/Makes.jsx'
 import Numbers from '../components/sections/shared/Numbers.jsx'
 import VisitUs from '../components/sections/shared/VisitUs.jsx'
+import { withBase } from '../data.js'
 import { bookLink } from '../routes.js'
 
 const PAGE = 'about'
@@ -22,7 +23,7 @@ export default function AboutPage() {
         crumbs={[['About us']]}
         title={<>About <Accent>Janatha</Accent> Garage</>}
         intro="Experienced specialists in American and European cars, looking after all makes from our workshop in Al Jerf Industrial 3, Ajman."
-        image="/img/showroom-check.jpg">
+        image={withBase('/img/carworkshop-ajman-dubai.jpg')} imagePos="40% 40%">
         <FactStrip />
       </PageBanner>
       <Story />

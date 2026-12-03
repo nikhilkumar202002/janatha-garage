@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../../common/Icon.jsx'
-import { servicePath, SERVICES } from '../../../data.js'
+import { servicePath, SERVICES, withBase } from '../../../data.js'
 import { scrollToY } from '../../../scroll.js'
 
 const N = SERVICES.length
@@ -53,8 +53,8 @@ export default function ServicesCar() {
           <div role="group" aria-label="Service diagram"
             className={`relative aspect-[2.65] w-[min(100%,860px,118svh)] ${shortScreen}:w-[min(100%,max(280px,90svh))]`}>
             <picture>
-              <source srcSet="/img/red-sedan.webp" type="image/webp" />
-              <img src="/img/red-sedan.png" alt="Side view of a red sedan" width="1600" height="533" loading="lazy"
+              <source srcSet={withBase('/img/red-sedan.webp')} type="image/webp" />
+              <img src={withBase('/img/red-sedan.png')} alt="Side view of a red sedan" width="1600" height="533" loading="lazy"
                 className="absolute top-[4%] left-0 h-auto w-full" />
             </picture>
 

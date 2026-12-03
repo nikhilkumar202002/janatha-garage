@@ -4,20 +4,25 @@ import PageBanner, { Accent } from '../components/common/PageBanner.jsx'
 import { Band, Wrap } from '../components/common/ui.jsx'
 import Lightbox from '../components/sections/gallery/Lightbox.jsx'
 import VisitUs from '../components/sections/shared/VisitUs.jsx'
-import { GALLERY } from '../data.js'
+import { GALLERY, withBase } from '../data.js'
 import { bookLink } from '../routes.js'
 
 const PAGE = 'gallery'
 
-// Photos for this page: the gallery set plus the car render.
+// Photos for this page: the gallery set with the car render slotted in at index 7.
+const SHOTS = GALLERY.map(([src, cap]) => ({ src: withBase(`/img/${src}.jpg`), cap }))
 const PHOTOS = [
-  ...GALLERY.map(([src, cap]) => ({ src: `/img/${src}.jpg`, cap })),
-  { src: '/img/red-sedan.png', cap: 'Every make, every model', contain: true },
+  ...SHOTS.slice(0, 7),
+  { src: withBase('/img/red-sedan.png'), cap: 'Every make, every model', contain: true },
+  ...SHOTS.slice(7),
 ]
 
 // Masonry-like layout: these indexes take a larger tile on wide screens.
-// 4 columns x 3 rows, filled with no gaps (grid-flow-dense back-fills the last tall tile).
-const TILE = ['lg:col-span-2 lg:row-span-2', '', '', 'lg:row-span-2', 'lg:col-span-2', 'lg:row-span-2']
+// 4 columns x 6 rows, filled with no gaps; wide 3:1 shots take the wide tiles.
+const TILE = [
+  'lg:col-span-2 lg:row-span-2', 'lg:col-span-2', '', 'lg:row-span-2', 'lg:col-span-2', '',
+  '', '', 'lg:col-span-2 lg:row-span-2', 'lg:col-span-2', 'lg:col-span-4',
+]
 
 // Gallery page (/gallery/)
 export default function GalleryPage() {
@@ -31,7 +36,7 @@ export default function GalleryPage() {
         crumbs={[['Gallery']]}
         title={<>Inside the <Accent>workshop</Accent></>}
         intro="A look at our team at work: diagnostics, tyre checks, detailing and the final quality check before every car goes home."
-        image="/img/detailing-wrap.jpg" imagePos="50% 35%" />
+        image={withBase('/img/ajman-best-car-workshop.jpg')} imagePos="50% 40%" />
 
       <Band data-tone="light">
         <Wrap>
@@ -53,8 +58,7 @@ export default function GalleryPage() {
       </Band>
 
       <VisitUs bookHref={bookLink(PAGE)} title="See the workshop in person"
-        text="Drop by Al Jerf Industrial 3, or book a slot online and we'll confirm it by phone." image="/img/mechanic-customer.jpg"
-        alt="Technician talking a customer through an engine check" />
+        text="Drop by Al Jerf Industrial 3, or book a slot online and we'll confirm it by phone." />
 
       {open !== null && <Lightbox photos={PHOTOS} index={open} onClose={close} onMove={move} />}
     </Layout>

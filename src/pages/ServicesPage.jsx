@@ -11,7 +11,7 @@ import Repairs from '../components/sections/shared/Repairs.jsx'
 import ServicesCar from '../components/sections/shared/ServicesCar.jsx'
 import Tapes from '../components/sections/shared/Tapes.jsx'
 import VisitUs from '../components/sections/shared/VisitUs.jsx'
-import { servicePath, SERVICES } from '../data.js'
+import { servicePath, SERVICES, withBase } from '../data.js'
 import { bookLink } from '../routes.js'
 
 const PAGE = 'services'
@@ -24,7 +24,7 @@ export default function ServicesPage() {
         crumbs={[['Services']]}
         title={<>Expert car care, <Accent>start to finish</Accent></>}
         intro="Seven core services for every make, with a focus on American and European models. Pick a service to see what's included, or scroll the car below."
-        image="/img/tyre-inspection.jpg" imagePos="40% 30%">
+        image={withBase('/img/carrepair-dubai-ajman.jpg')} imagePos="60% 40%">
         <div className="mt-7 flex flex-wrap gap-2" data-a="up" style={{ '--d': '.3s' }}>
           {SERVICES.map((s) => (
             <a key={s.k} href={servicePath(s)}

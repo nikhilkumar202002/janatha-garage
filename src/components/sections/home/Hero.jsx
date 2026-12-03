@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Icon } from '../../common/Icon.jsx'
 import { mailtoLink, RequestReady, today, validate } from '../../common/RequestReady.jsx'
 import { btn } from '../../common/ui.jsx'
-import { CONTACT, HERO_TITLES, serviceName, SERVICES, tel } from '../../../data.js'
+import { CONTACT, HERO_TITLES, serviceName, SERVICES, tel, withBase } from '../../../data.js'
 
 const label = 'grid gap-1.5 text-[13px] font-semibold text-[#d5d7da]'
 
@@ -65,7 +65,7 @@ export default function Hero() {
   return (
     <section id="home" data-tone="light"
       className="relative isolate mx-[15px] mt-1 mb-[15px] overflow-hidden rounded-[clamp(14px,1.6vw,20px)] bg-blk text-white">
-      <div id="heroImg" className="absolute inset-x-0 -top-[6%] bottom-0 bg-[url(/img/hero-customer.jpg)] bg-cover bg-[62%_30%] bg-no-repeat brightness-125 contrast-105 will-change-transform" />
+      <div id="heroImg" style={{ backgroundImage: `url(${withBase('/img/hero-customer.jpg')})` }} className="absolute inset-x-0 -top-[6%] bottom-0 bg-cover bg-[62%_30%] bg-no-repeat brightness-125 contrast-105 will-change-transform" />
       <div className="hero-shade pointer-events-none absolute inset-0" />
 
       <div className="relative z-10 mx-auto grid max-w-[calc(1240px+10vw)] items-center gap-[clamp(28px,4vw,56px)] px-[max(5vw,16px)] lg:max-w-none lg:px-[95px] py-[clamp(40px,6vw,88px)] lg:min-h-[min(88svh,800px)] lg:grid-cols-[minmax(0,1.35fr)_minmax(320px,.9fr)]">

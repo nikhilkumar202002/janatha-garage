@@ -1,0 +1,62 @@
+# Janatha Garage — Apache / LiteSpeed (Hostinger) config.
+# GENERATED: `npm run build` writes this into dist/.htaccess with __BASE__ set to the deploy folder.
+# Edit this template (htaccess.template), not dist/.htaccess.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 __BASE__404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Always use HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Page folders without a trailing slash -> add it (/about-us -> /about-us/)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^ %{REQUEST_URI}/ [L,R=301]
+
+  # Old-style links to index.html -> clean folder URL (/about-us/index.html -> /about-us/)
+  RewriteCond %{THE_REQUEST} \s([^\s?]*/)index\.html[\s?]
+  RewriteRule ^ %1 [L,R=301]
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# Caching: HTML always fresh; hashed build files cached for a year; images for a month.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Basic security headers
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Keep source/config files private if they ever get uploaded by mistake
+<FilesMatch "^(\.env.*|package(-lock)?\.json|vite\.config\.js|htaccess\.template|README\.md)$">
+  Require all denied
+</FilesMatch>

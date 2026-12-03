@@ -1,5 +1,5 @@
 import SocialLinks from '../common/SocialLinks.jsx'
-import { CONTACT, PATHS, servicePath, SERVICES, tel } from '../../data.js'
+import { CONTACT, PATHS, servicePath, SERVICES, tel, withBase } from '../../data.js'
 
 const social = 'grid size-11 place-items-center rounded-full border border-[#2a2b30] text-sm font-semibold text-white no-underline hover:border-brand hover:bg-brand'
 
@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1240px]">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
-            <a href={PATHS.home}><img className="h-[52px] w-auto" src="/img/logo.png" alt="Janatha Garage" width="154" height="52" /></a>
+            <a href={PATHS.home}><img className="h-[52px] w-auto" src={withBase('/img/logo.png')} alt="Janatha Garage" width="154" height="52" /></a>
             <p className="mt-4">Ajman's trusted workshop for all makes, with quality parts and oil at affordable prices.</p>
             <SocialLinks className="mt-4" />
           </div>

@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Band, SectionHead, Wrap } from '../../common/ui.jsx'
-import { GALLERY, PATHS } from '../../../data.js'
+import { GALLERY, PATHS, withBase } from '../../../data.js'
 
 /* ---------- Gallery ---------- */
 export default function Gallery() {
@@ -23,7 +23,7 @@ export default function Gallery() {
           className="mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {GALLERY.map(([src, cap]) => (
             <figure key={src} className="group relative m-0 aspect-[3/2] flex-[0_0_clamp(260px,38vw,480px)] snap-start overflow-hidden rounded-[20px]">
-              <img src={`/img/${src}.jpg`} alt={cap} loading="lazy" className="size-full object-cover transition duration-900 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-105" />
+              <img src={withBase(`/img/${src}.jpg`)} alt={cap} loading="lazy" className="size-full object-cover transition duration-900 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-105" />
               <figcaption className="absolute bottom-3 left-3 rounded-full bg-blk/80 px-3 py-1.5 text-sm text-white">{cap}</figcaption>
             </figure>
           ))}

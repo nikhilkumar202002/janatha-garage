@@ -1,11 +1,13 @@
+import { withBase } from '../../../data.js'
+
 
 
 /* ---------- Brand tapes ---------- */
 function TapeRow() {
   return Array.from({ length: 12 }, (_, i) => (
     <span key={i} className="contents">
-      <span>JANATHA GARAGE</span><img src="/img/mark.png" alt="" className="size-[26px]" />
-      <span>AJMAN</span><img src="/img/mark.png" alt="" className="size-[26px]" />
+      <span>JANATHA GARAGE</span><img src={withBase('/img/mark.png')} alt="" className="size-[26px]" />
+      <span>AJMAN</span><img src={withBase('/img/mark.png')} alt="" className="size-[26px]" />
     </span>
   ))
 }

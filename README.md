@@ -7,11 +7,17 @@ React 18 + Vite 6 + Tailwind CSS 4.
 ```bash
 npm install
 npm run dev       # local dev server at http://localhost:5173
-npm run build     # production build into dist/
-npm run preview   # preview the production build
+npm run build          # live build (site at the domain root) into dist/
+npm run build:staging  # staging build for https://domaindude.in/janathagarrage/ into dist/
+npm run preview        # preview the production build
 ```
 
-Upload the contents of `dist/` to any static host (cPanel, Netlify, Vercel, S3…).
+## Deploy (Hostinger)
+
+1. Run `npm run build:staging` (staging folder) or `npm run build` (live, domain root).
+2. Upload **everything inside `dist/`**, including the hidden `.htaccess`, to the matching folder in Hostinger File Manager: `public_html/janathagarrage/` for staging, or `public_html/` for live.
+
+The deploy folder is set by `BASE_PATH` (see `vite.config.js`). Every internal link and image path goes through `withBase()` from `src/data.js`, so the same code works in either folder. When adding an image or link, write `withBase('/img/photo.jpg')`, not `'/img/photo.jpg'`.
 
 ## Pages
 
@@ -36,7 +42,7 @@ To add a **service**: add an entry to `SERVICES` in `src/data.js`, then copy one
 
 **Blog:** add articles to `POSTS` in `src/data.js`. Until then the Blog page shows a "coming soon" panel with the FAQs.
 
-**404:** `public/.htaccess` tells Apache/cPanel hosts to use `404.html`. Netlify and Vercel pick up `404.html` automatically.
+**404 / .htaccess:** the build writes `dist/.htaccess` from `htaccess.template` (HTTPS redirect, trailing slashes, `404.html`, caching, compression). Edit the template, not the copy in `dist/`. Netlify and Vercel pick up `404.html` automatically.
 
 **Booking links:** Home, Contacts and service pages have their own booking form (`#book`). Other pages link to `/contacts/#book`; adding `?service=battery` preselects a service.
 

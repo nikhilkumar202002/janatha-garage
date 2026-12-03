@@ -1,13 +1,13 @@
 import { Icon } from '../../common/Icon.jsx'
 import Photo from '../../common/Photo.jsx'
 import { Band, btn, Kicker, twoCol, Wrap } from '../../common/ui.jsx'
-import { PATHS } from '../../../data.js'
+import { PATHS, withBase } from '../../../data.js'
 
 export default function About() {
   return (
     <Band id="about" data-tone="light">
       <Wrap className={`${twoCol} items-stretch lg:grid-cols-2`}>
-        <Photo src="/img/mechanic-customer.jpg" alt="Janatha Garage technician talking a customer through an engine check" className="min-h-[320px] lg:min-h-[460px]">
+        <Photo src={withBase('/img/janatha-garage-best-workshopinajman-1.jpg')} alt="Janatha Garage technician working under a car on the lift" className="min-h-[320px] lg:min-h-[460px]">
           <div className="absolute bottom-5 left-5 z-10 rounded-2xl bg-brand px-5 py-4 font-semibold text-white">
             <b className="block text-4xl leading-none [font-stretch:125%]">10+</b>years leading Ajman's auto care
           </div>
