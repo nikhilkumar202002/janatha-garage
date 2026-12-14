@@ -1,7 +1,7 @@
 // All site content lives here. Edit text, prices and services in one place.
 
 export const CONTACT = {
-  address: 'Al Jerf Industrial 3, Ajman, UAE',
+  address: 'Al Jerf Industrial 3, Ajman, United Arab Emirates',
   plusCode: 'CGJR+5XH',
   mapUrl: 'https://maps.google.com/?q=CGJR%2B5XH+Ajman',
   phones: ['+971 54 408 7874', '+971 52 820 7473', '+971 6 805 8389'],
@@ -9,9 +9,9 @@ export const CONTACT = {
   email: 'Janathagarageuae@gmail.com',
   hours: 'Sat – Thu, 9:00 AM – 10:00 PM',
   social: [
-    ['Facebook', 'f', 'https://www.facebook.com/profile.php?id=61552253352189'],
+    ['Facebook', 'f', 'https://www.facebook.com/Janathagarageuae/'],
     ['Instagram', 'ig', 'https://www.instagram.com/janathagarageuae/'],
-    ['LinkedIn', 'in', 'https://www.linkedin.com/company/janatha-garage-uae/about/'],
+    ['LinkedIn', 'in', 'https://www.linkedin.com/company/janathagarageuae/about/'],
   ],
 }
 

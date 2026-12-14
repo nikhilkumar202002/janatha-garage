@@ -11,7 +11,7 @@ import { CONTACT, tel, withBase } from '../data.js'
 const PAGE = 'contacts'
 
 const CARDS = [
-  { icon: 'phone', title: 'Call us', lines: CONTACT.phones, href: tel(CONTACT.phones[0]), cta: 'Call now' },
+  { icon: 'phone', title: 'Call us', lines: CONTACT.phones },
   { icon: 'tow', title: '24-hour breakdown', lines: [CONTACT.breakdown, 'Roadside help, mobile repairs and towing'], href: tel(CONTACT.breakdown), cta: 'Call breakdown line', red: true },
   { icon: 'mail', title: 'Email', lines: [CONTACT.email, 'We reply within working hours'], href: `mailto:${CONTACT.email}`, cta: 'Send email' },
   { icon: 'clock', title: 'Opening hours', lines: ['Saturday – Thursday', '9:00 AM – 10:00 PM', 'Friday closed'] },
@@ -40,7 +40,13 @@ export default function ContactsPage() {
                 className={`flex flex-col rounded-3xl p-6 ${c.red ? 'bg-brand text-white' : 'bg-card'}`}>
                 <span className={`mb-6 grid size-12 place-items-center rounded-2xl ${c.red ? 'bg-white text-brand' : 'bg-brand text-white'}`}><Icon name={c.icon} /></span>
                 <h3 className="mb-2">{c.title}</h3>
-                {c.lines.map((l) => <p key={l} className={`m-0 ${c.red ? 'text-white/85' : 'text-mute'}`}>{l}</p>)}
+                {c.lines.map((l) => (
+                  <p key={l} className={`m-0 ${c.red ? 'text-white/85' : 'text-mute'}`}>
+                    {l.startsWith('+')
+                      ? <a href={tel(l)} className={`no-underline hover:underline ${c.red ? 'text-white' : 'text-ink hover:text-brand'}`}>{l}</a>
+                      : l}
+                  </p>
+                ))}
                 {c.href && (
                   <a href={c.href} className={`mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold no-underline ${c.red ? 'text-white' : 'text-brand'}`}>
                     {c.cta} <Icon name="arrow" className="size-4!" />
@@ -59,8 +65,11 @@ export default function ContactsPage() {
                 <SocialLinks className="[&_a]:border-line [&_a]:text-ink [&_a:hover]:text-white" />
               </div>
             </div>
-            <iframe title="Janatha Garage on Google Maps" src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-              className="min-h-[340px] w-full border-0 bg-card grayscale-[.3]" />
+            {/* Wrapper stretches to the left column's height; the map fills it. */}
+            <div className="relative min-h-[340px] bg-card">
+              <iframe title="Janatha Garage on Google Maps" src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+                className="absolute inset-0 size-full border-0 grayscale-[.3]" />
+            </div>
           </div>
         </Wrap>
       </Band>

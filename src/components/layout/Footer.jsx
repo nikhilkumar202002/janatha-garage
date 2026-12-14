@@ -37,7 +37,7 @@ export default function Footer() {
           <div>
             <h4 className={heading}>Visit us</h4>
             <ul className="m-0 grid list-none gap-2 p-0">
-              <li><a className={link} href={CONTACT.mapUrl} target="_blank" rel="noopener noreferrer">{CONTACT.address}</a></li>
+              <li><a className={link} href={CONTACT.mapUrl} target="_blank" rel="noopener noreferrer">{CONTACT.plusCode} - {CONTACT.address}</a></li>
               {CONTACT.phones.map((p) => <li key={p}><a className={link} href={tel(p)}>{p}</a></li>)}
               <li><a className={link} href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
             </ul>
@@ -45,7 +45,7 @@ export default function Footer() {
         </div>
         <div className="mt-10 flex flex-wrap justify-between gap-2.5 border-t border-[#1e1f23] pt-5 text-sm">
           <span>© {new Date().getFullYear()} Janatha Garage. All rights reserved.</span>
-          <span>{CONTACT.address}</span>
+          <span>Designed and developed by <a className="font-semibold text-white no-underline hover:text-brand" href="https://domaindude.in/" target="_blank" rel="noopener">Domain Dude</a></span>
         </div>
       </div>
     </footer>
