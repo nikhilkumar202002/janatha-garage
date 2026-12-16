@@ -1,13 +1,14 @@
-import { FaFacebookF, FaInstagram, FaPhone, FaWhatsapp } from 'react-icons/fa6'
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaPhone, FaWhatsapp } from 'react-icons/fa6'
 import { CONTACT, tel } from '../../data.js'
 
 const social = (name) => CONTACT.social.find(([n]) => n === name)?.[2]
 
 const LINKS = [
-  { label: 'Call us', href: tel(CONTACT.phones[0]), Icon: FaPhone, bg: 'bg-brand' },
-  { label: 'WhatsApp', href: 'https://wa.me/' + CONTACT.whatsapp.replace(/\D/g, ''), Icon: FaWhatsapp, bg: 'bg-[#25D366]', ext: true },
+  { label: 'Call us', href: tel(CONTACT.main), Icon: FaPhone, bg: 'bg-brand' },
+  { label: 'WhatsApp', href: 'https://wa.me/' + CONTACT.main.replace(/\D/g, ''), Icon: FaWhatsapp, bg: 'bg-[#25D366]', ext: true },
   { label: 'Facebook', href: social('Facebook'), Icon: FaFacebookF, bg: 'bg-[#1877F2]', ext: true },
   { label: 'Instagram', href: social('Instagram'), Icon: FaInstagram, bg: 'bg-[linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)]', ext: true },
+  { label: 'LinkedIn', href: social('LinkedIn'), Icon: FaLinkedinIn, bg: 'bg-[#0A66C2]', ext: true },
 ]
 
 // Floating contact icons (shown/hidden by useSiteEffects via data-show).
