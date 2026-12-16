@@ -4,7 +4,7 @@ import Header from './Header.jsx'
 import TopBar from './TopBar.jsx'
 import useSiteEffects from '../../hooks/useSiteEffects.js'
 
-// Shared page frame: icons, progress bar, top bar, header, footer, floating call button.
+// Shared page frame: icons, progress bar, top bar, header, footer, floating contact icons.
 // page: unique page key (e.g. "home", "service:oil"); section: which menu item to highlight.
 export default function Layout({ page, section, children }) {
   useSiteEffects()

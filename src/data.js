@@ -6,6 +6,7 @@ export const CONTACT = {
   mapUrl: 'https://maps.google.com/?q=CGJR%2B5XH+Ajman',
   phones: ['+971 54 408 7874', '+971 52 820 7473', '+971 6 805 8389'],
   breakdown: '+971 6 805 8389',
+  whatsapp: '+971 54 408 7874',
   email: 'Janathagarageuae@gmail.com',
   hours: 'Sat – Thu, 9:00 AM – 10:00 PM',
   social: [
